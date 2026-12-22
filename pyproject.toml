@@ -1,0 +1,9 @@
+[project]
+name = "multilingual-qa"
+version = "0.1.0"
+description = "Trilingual (Uzbek / Russian / English) fintech banking QA and localization verification framework"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

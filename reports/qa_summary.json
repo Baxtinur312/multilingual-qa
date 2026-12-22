@@ -1,0 +1,48 @@
+{
+  "clean": {
+    "total_keys_en": 30,
+    "total_keys_ru": 32,
+    "total_keys_uz": 28,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true,
+    "findings_by_check": {},
+    "avg_expansion_ru": 1.043,
+    "avg_expansion_uz": 1.158,
+    "max_expansion_ru": [
+      "nav_home",
+      1.75
+    ],
+    "max_expansion_uz": [
+      "btn_cancel",
+      2.0
+    ]
+  },
+  "fault_injected": {
+    "total_keys_en": 30,
+    "total_keys_ru": 32,
+    "total_keys_uz": 27,
+    "errors": 12,
+    "warnings": 0,
+    "passed": false,
+    "findings_by_check": {
+      "key_parity": 1,
+      "placeholder_parity": 1,
+      "script_purity": 1,
+      "ui_budget": 1,
+      "currency_format": 2,
+      "plural_rules": 4,
+      "functional_parity": 2
+    },
+    "avg_expansion_ru": 1.117,
+    "avg_expansion_uz": 1.149,
+    "max_expansion_ru": [
+      "btn_confirm",
+      2.562
+    ],
+    "max_expansion_uz": [
+      "btn_cancel",
+      2.0
+    ]
+  }
+}

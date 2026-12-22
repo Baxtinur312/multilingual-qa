@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  qa-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Run full pytest suite (19 tests including 7 fault-injection checks)
+        run: pytest -v
+
+      - name: Verify CLI QA gate passes on clean build
+        run: python -m qa_framework.reporter
+
+      - name: Verify CLI QA gate fails non-zero on fault-injected build
+        run: |
+          if python -m qa_framework.reporter --inject-faults; then
+            echo "ERROR: Fault-injected build unexpectedly passed!"
+            exit 1
+          else
+            echo "Verified: Fault-injected build rejected by CI QA gate."
+          fi
